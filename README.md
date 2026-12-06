@@ -9,7 +9,7 @@
 <p>
   <a href="https://github.com"><b>⭐ Star on GitHub</b></a> •
   <a href="LICENSE"><b>⚖️ Apache-2.0 License</b></a> •
-  <a href="https://anthropic.com"><b>🤖 Claude Code Skill</b></a> •
+  <a href="https://claude.com"><b>🤖 Claude Code Skill</b></a> •
   <a href="#-why-ftr-exists"><b>⚡ -80% Token Waste</b></a> •
   <a href="#-crash-recovery-progressmd"><b>💾 Crash-Proof PROGRESS.md</b></a>
 </p>
@@ -113,7 +113,7 @@ git clone https://github.com /tmp/ftr-skill && bash /tmp/ftr-skill/install.sh &&
 <summary><b>🪟 Windows PowerShell (Global)</b></summary>
 
 ```powershell
-git clone https://github.com \$env:TEMP\ftr-skill; & \(env:TEMP\ftr-skill\install.ps1; Remove-Item -Recurse -Force\)env:TEMP\ftr-skill
+git clone https://github.com \$env:TEMP\ftr-skill; & "\(env:TEMP\ftr-skill\install.ps1"; Remove-Item -Recurse -Force \)env:TEMP\ftr-skill
 ```
 </details>
 
@@ -152,7 +152,7 @@ Licensed under the **Apache License 2.0** — free to use, modify, and share.
 > **Attribution Requirement:** If you fork, modify, or redistribute this skill (or publish derivative skills based on it), you **must**:
 > 1. Retain the [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) files.
 > 2. Clearly mark modified files as changed.
-> 3. Credit the original source repository: **[`AI-TECH-IO/ftr-claude-skill`](https://github.com/AI-TECH-IO/ftr-claude-skill)**.
+> 3. Credit the original source repository: **[`Artificial-Unintellegence/ftr-claude-skill`](https://github.com)**.
 
 ---
 
@@ -160,6 +160,6 @@ Licensed under the **Apache License 2.0** — free to use, modify, and share.
 
 **If `/ftr` saved your tokens or prevented a debugging headache, drop a ⭐ on the repo!**
 
-Built by [**AI-TECH-IO**](https://github.com/AI-TECH-IO)
+Built by [**Artificial-Unintellegence**](https://github.com)
 
 </div>
