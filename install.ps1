@@ -3,19 +3,21 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$SrcSkill = Join-Path $ScriptDir ".claude\skills\ftr\SKILL.md"
+$RepoUrl = "https://githubusercontent.com"
 
 if ($Local) {
-    $DestDir = Join-Path (Get-Location) ".claude\skills\ftr"
-    $Scope = "project-local ($DestDir)"
+    $TargetDir = Join-Path (Get-Location) ".claude\skills\ftr"
+    $Scope = "project-local ($TargetDir)"
 } else {
-    $DestDir = Join-Path $HOME ".claude\skills\ftr"
-    $Scope = "global ($DestDir)"
+    $TargetDir = Join-Path $HOME ".claude\skills\ftr"
+    $Scope = "global ($TargetDir)"
 }
 
-New-Item -ItemType Directory -Force -Path $DestDir | Out-Null
-Copy-Item -Path $SrcSkill -Destination (Join-Path $DestDir "SKILL.md") -Force
+Write-Host "Installing /ftr Claude Code skill ($Scope)..." -ForegroundColor Cyan
+New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
 
-Write-Host "✅ Installed /ftr skill to $Scope"
-Write-Host "👉 Run 'claude' in any project and type: /ftr <your task>"
+$TargetFile = Join-Path $TargetDir "SKILL.md"
+Invoke-WebRequest -Uri $RepoUrl -OutFile $TargetFile -UseBasicParsing
+
+Write-Host "Done! Installed to $TargetFile" -ForegroundColor Green
+Write-Host "Run '/ftr <your task>' inside Claude Code to start."
