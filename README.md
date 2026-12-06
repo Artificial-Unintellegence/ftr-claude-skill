@@ -152,7 +152,7 @@ Licensed under the **Apache License 2.0** — free to use, modify, and share.
 > **Attribution Requirement:** If you fork, modify, or redistribute this skill (or publish derivative skills based on it), you **must**:
 > 1. Retain the [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) files.
 > 2. Clearly mark modified files as changed.
-> 3. Credit the original source repository: **[`AI-TECH-IO/ftr-claude-skill`](https://github.com)**.
+> 3. Credit the original source repository: **[`AI-TECH-IO/ftr-claude-skill`](https://github.com/AI-TECH-IO/ftr-claude-skill)**.
 
 ---
 
