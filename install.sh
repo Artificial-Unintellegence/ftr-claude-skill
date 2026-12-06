@@ -1,20 +1,42 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-MODE="${1:-global}"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC_SKILL="$SCRIPT_DIR/.claude/skills/ftr/SKILL.md"
+REPO_URL="https://githubusercontent.com"
+LOCAL_MODE=false
 
-if [[ "$MODE" == "--local" || "$MODE" == "local" ]]; then
-  DEST_DIR="$(pwd)/.claude/skills/ftr"
-  SCOPE="project-local ($DEST_DIR)"
+for arg in "$@"; do
+  case "$arg" in
+    --local|-l)
+      LOCAL_MODE=true
+      ;;
+    --help|-h)
+      echo "Usage: install.sh [--local]"
+      echo "  --local, -l   Install into ./.claude/skills/ftr/ (project-scoped)"
+      echo "  (default)     Install into ~/.claude/skills/ftr/ (global user-scoped)"
+      exit 0
+      ;;
+  esac
+done
+
+if [ "$LOCAL_MODE" = true ]; then
+  TARGET_DIR=".claude/skills/ftr"
+  SCOPE="project-local ($TARGET_DIR)"
 else
-  DEST_DIR="$HOME/.claude/skills/ftr"
-  SCOPE="global ($DEST_DIR)"
+  TARGET_DIR="$HOME/.claude/skills/ftr"
+  SCOPE="global ($TARGET_DIR)"
 fi
 
-mkdir -p "$DEST_DIR"
-cp "$SRC_SKILL" "$DEST_DIR/SKILL.md"
+echo "Installing /ftr Claude Code skill ($SCOPE)..."
+mkdir -p "$TARGET_DIR"
 
-echo "✅ Installed /ftr skill to $SCOPE"
-echo "👉 Run 'claude' in any project and type: /ftr <your task>"
+if command -v curl >/dev/null 2>&1; then
+  curl -fsSL "$REPO_URL" -o "$TARGET_DIR/SKILL.md"
+elif command -v wget >/dev/null 2>&1; then
+  wget -qO "$TARGET_DIR/SKILL.md" "$REPO_URL"
+else
+  echo "Error: Neither curl nor wget is installed." >&2
+  exit 1
+fi
+
+echo "Done! Installed to $TARGET_DIR/SKILL.md"
+echo "Run '/ftr <your task>' inside Claude Code to start."
