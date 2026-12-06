@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 <div align="center">
 
 <img src="assets/banner.jpg" alt="/ftr — First-Time-Right & Lean-Token Skill for Claude Code" width="100%" />
@@ -7,13 +6,21 @@ cat << 'EOF' > README.md
 
 **Stop burning tokens on trial-and-error coding. Plan first. Estimate time. Approve once. Ship on the first pass.**
 
-[![GitHub Stars](https://shields.io)](https://github.com)
-[![License: Apache 2.0](https://shields.io)](LICENSE)
-[![Claude Code Compatible](https://shields.io)](https://anthropic.com)
-[![Token Burn](https://shields.io)](#why-ftr-exists)
-[![Crash Recovery](https://shields.io_😊-7C3AED?style=for-the-badge)](#live-terminal-preview)
+<p>
+  <a href="https://github.com"><b>⭐ Star on GitHub</b></a> •
+  <a href="LICENSE"><b>⚖️ Apache-2.0 License</b></a> •
+  <a href="https://anthropic.com"><b>🤖 Claude Code Skill</b></a> •
+  <a href="#-why-ftr-exists"><b>⚡ -80% Token Waste</b></a> •
+  <a href="#-crash-recovery-progressmd"><b>💾 Crash-Proof PROGRESS.md</b></a>
+</p>
 
-[Quick Install](#-quick-install-10-seconds) • [4-Phase Architecture](#-how-ftr-works) • [Live Terminal Preview](#-live-terminal-preview) • [Built-In Guardrails](#-built-in-guardrails) • [License & Credit](#-license--attribution)
+<p>
+  <a href="#-quick-install-10-seconds">Quick Install</a> •
+  <a href="#-how-ftr-works">4-Phase Architecture</a> •
+  <a href="#-live-terminal-preview">Live Terminal Preview</a> •
+  <a href="#-built-in-guardrails">Built-In Guardrails</a> •
+  <a href="#-license--attribution">License & Credit</a>
+</p>
 
 </div>
 
@@ -156,5 +163,3 @@ Licensed under the **Apache License 2.0** — free to use, modify, and share.
 Built by [**AI-TECH-IO**](https://github.com/AI-TECH-IO)
 
 </div>
-EOF
-
